@@ -173,6 +173,134 @@
     }
   },
   "articles": {
+    "fin-gpt-personnalises-migration-plugins-sauvegarde": {
+      "professions": ["dirigeants-pme", "professeurs-formateurs", "commerciaux"],
+      "topics": ["migration", "continuité d’activité", "sauvegarde", "sécurité"],
+      "tools": ["ChatGPT", "GPT personnalisés", "Plugins"],
+      "editorialScore": {
+        "localUtility": 3,
+        "sources": 2,
+        "novelty": 2,
+        "practicalValue": 2,
+        "shareability": 1
+      },
+      "section": "Alerte · PME et formation",
+      "date": "19 septembre 2026",
+      "publishedDate": "2026-09-19",
+      "verifiedDate": "19 septembre 2026",
+      "read": "8 min",
+      "title": "GPT personnalisés : que faut-il sauvegarder avant le 11 décembre 2026 ?",
+      "seoTitle": "Fin des GPT personnalisés en 2026 : migration et sauvegarde",
+      "standfirst": "83 jours avant leur retrait annoncé, les GPT personnalisés fonctionnent encore. Mais les conversations, les accès partagés et les actions ne migreront pas automatiquement vers les Plugins.",
+      "metaDescription": "OpenAI retirera les GPT personnalisés le 11 décembre 2026. Voici ce qui migre vers les Plugins, ce qu’il faut sauvegarder et les limites pour le Sénégal.",
+      "number": "83",
+      "unit": "jours",
+      "numberLabel": "entre la vérification de cet article et le retrait programmé des GPT personnalisés",
+      "takeaway": "Ne supprimez pas votre GPT aujourd’hui. Sauvegardez ses instructions et ses fichiers, documentez les connexions, préparez des tests, puis migrez seulement lorsque l’option apparaît sur le compte qui l’a créé.",
+      "sections": [
+        [
+          "Ce qui change aujourd’hui",
+          [
+            "Vos GPT personnalisés n’ont pas encore disparu. OpenAI prévoit de les retirer le 11 décembre 2026 et indique que les GPT existants restent utilisables jusque-là, selon les droits du compte ou de l’espace de travail.",
+            "La préparation doit pourtant commencer maintenant. Sur les comptes personnels Free, Go, Plus et Pro, la création et la publication de nouveaux GPT ne sont déjà plus disponibles. Dans les espaces Business, Enterprise et Edu, elles dépendent encore des règles définies par l’administrateur.",
+            "Cette transition concerne tous les abonnements, mais l’accès à la migration et aux Plugins peut varier selon le compte, le plan et l’espace de travail. L’avis affiché dans ChatGPT reste donc prioritaire sur un calendrier général."
+          ]
+        ],
+        [
+          "Pourquoi les dates officielles ne concordent-elles pas ?",
+          [
+            "La FAQ consacrée à la migration, mise à jour le 19 septembre, fixe pour les espaces Enterprise concernés une cible au 22 septembre pour l’ouverture de la migration, au 26 octobre pour l’arrêt prévu des nouvelles créations et au 11 décembre pour le retrait des GPT.",
+            "Une autre page officielle d’OpenAI affiche encore le 17 septembre comme cible de migration. Cette divergence ne change pas l’échéance finale commune aux deux documents : le 11 décembre 2026. Elle interdit toutefois de promettre qu’un bouton de migration sera visible à une date précise sur tous les comptes.",
+            "Si l’option n’apparaît pas, il faut vérifier le compte ou l’espace où le GPT a été créé. Une personne qui utilise le GPT de quelqu’un d’autre ne peut pas le migrer à la place de son créateur."
+          ]
+        ],
+        [
+          "Que doit reprendre la migration ?",
+          [
+            "Un Plugin réunit des instructions réutilisables, des fichiers de référence et, lorsqu’elles sont autorisées, des applications connectées. Dans le parcours annoncé, les instructions du GPT deviennent une compétence du Plugin, les fichiers de connaissance sont copiés parmi ses références et les applications connectées sont ajoutées comme applications.",
+            "La migration utilise la dernière version publiée du GPT. Un brouillon ou une modification non publiée ne passe pas dans le nouveau format. Après migration, le GPT d’origine reste utilisable jusqu’au retrait, mais devient consultable sans pouvoir être modifié.",
+            "OpenAI prévient aussi que le Plugin peut répondre différemment. Il faut donc contrôler les instructions, les fichiers, les exemples et les outils avant de le confier à une équipe."
+          ]
+        ],
+        [
+          "Qu’est-ce qui ne sera pas transféré automatiquement ?",
+          [
+            "Les anciennes conversations ne migrent pas. Le modèle choisi dans le GPT ne suit pas non plus. Les réglages de partage et les utilisateurs qui avaient accès au GPT ne sont pas repris automatiquement ; le Plugin migré commence privé.",
+            "Les actions personnalisées sont le point le plus sensible. Si le GPT utilisait une action pour envoyer une fiche vers un logiciel, interroger une base ou déclencher une opération, cette connexion ne fonctionnera pas dans le Plugin tant qu’un remplacement n’aura pas été configuré et testé. OpenAI indique qu’un serveur MCP personnalisé et un travail technique peuvent être nécessaires.",
+            "Il faut aussi archiver séparément la description, les amorces de conversation et les capacités activées. La documentation officielle ne les cite pas parmi les éléments dont le transfert est garanti."
+          ]
+        ],
+        [
+          "Exemple pour un centre de formation à Dakar",
+          [
+            "Imaginons un centre qui utilise un GPT pour transformer ses référentiels en plans de cours, puis transmettre une fiche à son logiciel interne. Les instructions et les documents pédagogiques devraient être repris par le parcours annoncé.",
+            "En revanche, l’action qui envoie la fiche devra être reconstruite. Les conversations antérieures ne serviront pas d’archive dans le Plugin, et les formateurs autorisés sur l’ancien GPT n’obtiendront pas automatiquement l’accès au remplacement.",
+            "Sans préparation, le centre peut donc conserver le cœur pédagogique tout en perdant une partie de son fonctionnement quotidien. L’IA prépare la migration ; le responsable conserve la décision sur les accès, les données et le moment du basculement."
+          ]
+        ],
+        [
+          "La sauvegarde en six étapes",
+          [
+            "<strong>1. Recensez les GPT.</strong> Pour chacun, notez son nom, son créateur, le compte d’origine, sa fonction, ses utilisateurs, ses fichiers et ses connexions.",
+            "<strong>2. Copiez les instructions.</strong> Enregistrez les instructions, la description et les amorces de conversation dans un document daté indépendant de ChatGPT.",
+            "<strong>3. Conservez les fichiers originaux.</strong> Réunissez les documents de connaissance dans un dossier organisé et vérifiez qu’il contient bien leurs dernières versions.",
+            "<strong>4. Documentez les actions.</strong> Notez leur fonction, le service relié, les droits nécessaires et le responsable technique, sans copier de mot de passe, de jeton ni de clé d’API dans ce document.",
+            "<strong>5. Préparez un jeu de tests.</strong> Conservez cinq demandes habituelles, deux cas difficiles et le résultat attendu. Ils serviront à comparer le GPT et le Plugin.",
+            "<strong>6. Testez avant de basculer.</strong> Quand la migration apparaît dans My GPTs, contrôlez les instructions, les fichiers et les connexions, puis redonnez les accès seulement après un essai effectué par un utilisateur concerné."
+          ]
+        ],
+        [
+          "Combien coûtera la transition ?",
+          [
+            "OpenAI ne publie pas de tarif séparé pour migrer un GPT. Il serait donc trompeur d’annoncer un coût automatique de 0 F CFA. Le coût réel dépend surtout des connexions à reconstruire, du temps de vérification et des services extérieurs utilisés.",
+            "Pour les espaces Enterprise, OpenAI indique que l’utilisation en conversation instantanée d’un GPT migré sans application n’entraîne pas de coût supplémentaire. La création ou la modification d’un Plugin peut toutefois utiliser Work ou Codex, et certaines actions consommer des crédits.",
+            "Le Sénégal figure parmi les pays officiellement pris en charge par ChatGPT sur le Web et mobile. Cela ne prouve pas que la migration soit déjà visible sur un compte sénégalais. Le parcours mobile n’étant pas détaillé dans la FAQ, Xamxam recommande de faire l’inventaire, la sauvegarde et la migration depuis un ordinateur."
+          ]
+        ],
+        [
+          "Quelles données faut-il garder hors du Plugin ?",
+          [
+            "Un Plugin peut inclure des applications qui accèdent à des services extérieurs. Installer le Plugin ne contourne pas les autorisations du fournisseur ni celles de l’espace de travail, mais les applications activées peuvent recevoir le contexte nécessaire à la tâche selon leurs propres conditions.",
+            "N’utilisez pas les essais pour transmettre des mots de passe, des clés API, des codes Wave ou Orange Money, des coordonnées bancaires, des pièces d’identité, des dossiers médicaux, RH ou scolaires nominatifs, une base clients non anonymisée ou du code contenant des secrets.",
+            "Ce qui est confirmé : le retrait est programmé, les GPT existants fonctionnent encore et la migration annoncée ne reprend ni les conversations, ni le partage, ni les actions. Ce qui reste incertain : la date d’apparition du bouton selon chaque abonnement, sa disponibilité effective au Sénégal, le parcours mobile et le coût d’une intégration reconstruite. À surveiller : l’harmonisation des dates officielles et les avis affichés dans chaque compte."
+          ]
+        ],
+        [
+          "Le verdict de Xamxam",
+          [
+            "Ne supprimez pas votre GPT aujourd’hui. Utilisez les 83 jours restants pour sauvegarder ce qui dépend de lui, terminer les modifications importantes et préparer les tests du remplacement.",
+            "La migration ne doit pas être confondue avec une copie parfaite. Le contenu central peut être repris, mais l’historique, les accès et les connexions exigent une décision humaine et parfois une reconstruction technique.",
+            "Pour une PME, une école ou une agence sénégalaise, la prochaine action est simple : ouvrir My GPTs, dresser l’inventaire et désigner un responsable pour chaque assistant avant d’attendre l’arrivée du bouton de migration."
+          ]
+        ]
+      ],
+      "sources": [
+        [
+          "OpenAI — FAQ sur le retrait et la migration des GPT personnalisés",
+          "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq"
+        ],
+        [
+          "OpenAI — situation actuelle des GPT dans ChatGPT",
+          "https://help.openai.com/en/articles/8554407-gpts-in-chatgpt"
+        ],
+        [
+          "OpenAI — fonctionnement et disponibilité des Plugins",
+          "https://help.openai.com/en/articles/20001256"
+        ],
+        [
+          "OpenAI — applications connectées et permissions",
+          "https://help.openai.com/en/articles/11487775"
+        ],
+        [
+          "OpenAI — pays pris en charge, dont le Sénégal",
+          "https://help.openai.com/fr-fr/articles/7947663-chatgpt-supported-countries"
+        ]
+      ],
+      "updatedDate": "2026-09-19",
+      "image": "/images/editorial/gpt-personnalises-migration-plugins-2026.webp",
+      "imageAlt": "Des instructions et fichiers traversent une passerelle de migration, tandis que les conversations, partages et actions sont archivés séparément.",
+      "socialImage": "/images/editorial/gpt-personnalises-migration-plugins-social-2026.webp"
+    },
     "ia-ecole-senegal-protection-donnees-eleves": {
       "professions": [
         "professeurs-formateurs"
