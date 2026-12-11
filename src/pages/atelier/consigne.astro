@@ -26,7 +26,7 @@ const exemples = { sujet: 'le mobile money dans les commerces de Thiès', filier
         ))}
         <div class="field">
           <label for="pays">Votre pays</label>
-          <select id="pays">{pays.map((p) => <option>{p}</option>)}</select>
+          <select id="pays">{pays.map(([n, v]) => <option value={v}>{n}</option>)}</select>
         </div>
         <div class="field">
           <label for="plus">Précisions (facultatif)</label>
@@ -56,7 +56,7 @@ const exemples = { sujet: 'le mobile money dans les commerces de Thiès', filier
         const v = $(c).value.trim() || '[' + exemples[c] + ']';
         tache = tache.replace('{' + c + '}', v);
       }
-      const lignes = [m.role, tache, 'Contexte : je vis au ' + $('pays').value + '. Réponds en français, avec des exemples adaptés à ce pays.'];
+      const lignes = [m.role, tache, 'Contexte : je vis ' + $('pays').value + '. Réponds en français, avec des exemples adaptés à mon pays.'];
       const plus = $('plus').value.trim();
       if (plus) lignes.push('Précisions : ' + plus);
       lignes.push('Règles :');

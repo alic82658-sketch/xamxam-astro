@@ -84,4 +84,10 @@ export const modeles = {
   },
 };
 
-export const pays = ['Sénégal', 'Côte d’Ivoire', 'Cameroun', 'Mali', 'Burkina Faso', 'Guinée', 'Bénin', 'Togo', 'Niger', 'RD Congo', 'Gabon', 'Madagascar', 'Maroc', 'Tunisie', 'Autre pays'];
+// Pays avec la préposition qui convient (« au Sénégal », « en Côte d’Ivoire »).
+export const pays = [
+  ['Sénégal', 'au Sénégal'], ['Côte d’Ivoire', 'en Côte d’Ivoire'], ['Cameroun', 'au Cameroun'], ['Mali', 'au Mali'],
+  ['Burkina Faso', 'au Burkina Faso'], ['Guinée', 'en Guinée'], ['Bénin', 'au Bénin'], ['Togo', 'au Togo'], ['Niger', 'au Niger'],
+  ['RD Congo', 'en RD Congo'], ['Gabon', 'au Gabon'], ['Madagascar', 'à Madagascar'], ['Maroc', 'au Maroc'], ['Tunisie', 'en Tunisie'],
+  ['Autre pays', 'en Afrique francophone'],
+];

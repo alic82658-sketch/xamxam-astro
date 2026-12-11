@@ -13,7 +13,7 @@ export const fiches = {
       ['Rédigez, puis faites relire', 'Écrivez vos parties vous-même. Utilisez l’IA pour repérer les phrases confuses et les répétitions, pas pour réécrire tout le texte.'],
     ],
     consignes: [
-      ['Trouver une problématique', 'Tu es un directeur de mémoire exigeant et bienveillant.\nMon sujet : [votre sujet]. Je suis en [filière et niveau], au [pays].\nPropose trois problématiques possibles, chacune avec une phrase qui explique son intérêt et sa difficulté.\nNe cite aucune référence précise. Pose-moi ensuite deux questions pour m’aider à choisir.'],
+      ['Trouver une problématique', 'Tu es un directeur de mémoire exigeant et bienveillant.\nMon sujet : [votre sujet]. Je suis en [filière et niveau]. Pays : [votre pays].\nPropose trois problématiques possibles, chacune avec une phrase qui explique son intérêt et sa difficulté.\nNe cite aucune référence précise. Pose-moi ensuite deux questions pour m’aider à choisir.'],
       ['Bâtir le plan détaillé', 'Voici ma problématique : [votre problématique].\nPropose un plan en deux ou trois parties, avec des sous-parties.\nPour chaque sous-partie, écris en une phrase ce qu’elle démontre et quel type de source je dois chercher (enquête, statistiques officielles, articles scientifiques).\nN’invente aucun auteur, titre ou chiffre.'],
       ['Relire un passage', 'Voici un passage de mon mémoire : [collez au plus une page].\nNe le réécris pas. Signale les phrases trop longues, les répétitions et les affirmations qui manquent de source.\nPour chaque problème, propose une piste de correction en une ligne.'],
     ],
