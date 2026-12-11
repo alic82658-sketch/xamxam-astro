@@ -1,0 +1,70 @@
+---
+import AtelierLayout from '../../layouts/AtelierLayout.astro';
+import { modeles, pays } from '../../data/atelier.mjs';
+const libelles = { sujet: 'Votre sujet ou votre cours', filiere: 'Votre filière ou votre niveau', destinataire: 'À qui vous écrivez', objet: 'Pourquoi vous écrivez', poste: 'Le poste visé' };
+const exemples = { sujet: 'le mobile money dans les commerces de Thiès', filiere: 'Licence 3 en économie', destinataire: 'la responsable RH d’une banque', objet: 'demander un stage de trois mois', poste: 'assistant marketing' };
+---
+<AtelierLayout title="Générateur de consignes IA en français, gratuit · xamxam.ai" description="Choisissez votre tâche, votre niveau et votre pays : obtenez une consigne prête à copier dans ChatGPT ou Gemini. Gratuit, sans compte." current="/atelier/consigne/">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Atelier</a> / Générateur</div>
+    <header class="sheet-head">
+      <div class="label"><b>Outil G-01</b> &nbsp;Générateur de consignes</div>
+      <h1>Votre consigne, prête à coller dans l’IA.</h1>
+      <p class="lede" style="margin:0">Remplissez trois champs. La consigne se construit en direct, avec un rôle, une tâche, votre contexte et des règles. Rien n’est envoyé : tout se passe dans votre navigateur.</p>
+    </header>
+    <div class="gen">
+      <form id="gen" onsubmit="return false">
+        <div class="field">
+          <label for="modele">Ce que vous voulez faire</label>
+          <select id="modele">{Object.entries(modeles).map(([k, m]) => <option value={k}>{m.label}</option>)}</select>
+        </div>
+        {Object.keys(libelles).map((c) => (
+          <div class="field" data-champ={c}>
+            <label for={c}>{libelles[c]}</label>
+            <input id={c} type="text" placeholder={`Ex. : ${exemples[c]}`} autocomplete="off" />
+          </div>
+        ))}
+        <div class="field">
+          <label for="pays">Votre pays</label>
+          <select id="pays">{pays.map((p) => <option>{p}</option>)}</select>
+        </div>
+        <div class="field">
+          <label for="plus">Précisions (facultatif)</label>
+          <textarea id="plus" placeholder="Ex. : mon directeur veut un plan en deux parties"></textarea>
+          <small>N’écrivez pas de données personnelles sensibles.</small>
+        </div>
+      </form>
+      <div class="out">
+        <div class="prompt-bar"><span>Fig. 1 · Votre consigne</span><button class="copy" type="button" data-copy="sortie">Copier</button></div>
+        <pre id="sortie" aria-live="polite"></pre>
+        <div class="bar2">
+          <a class="btn primary" href="https://chatgpt.com/" target="_blank" rel="noopener">Ouvrir ChatGPT <span class="k">↗</span></a>
+          <a class="btn" href="https://gemini.google.com/" target="_blank" rel="noopener">Ouvrir Gemini <span class="k">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" id="modeles" set:html={JSON.stringify({ modeles, exemples })} />
+  <script is:inline>
+    const { modeles, exemples } = JSON.parse(document.getElementById('modeles').textContent);
+    const $ = (id) => document.getElementById(id);
+    function maj() {
+      const m = modeles[$('modele').value];
+      document.querySelectorAll('[data-champ]').forEach((el) => { el.hidden = !m.champs.includes(el.dataset.champ); });
+      let tache = m.tache;
+      for (const c of m.champs) {
+        const v = $(c).value.trim() || '[' + exemples[c] + ']';
+        tache = tache.replace('{' + c + '}', v);
+      }
+      const lignes = [m.role, tache, 'Contexte : je vis au ' + $('pays').value + '. Réponds en français, avec des exemples adaptés à ce pays.'];
+      const plus = $('plus').value.trim();
+      if (plus) lignes.push('Précisions : ' + plus);
+      lignes.push('Règles :');
+      m.regles.forEach((r) => lignes.push('- ' + r));
+      lignes.push('- Si une information te manque, pose-moi la question au lieu d’inventer.');
+      $('sortie').textContent = lignes.join('\n');
+    }
+    $('gen').addEventListener('input', maj);
+    maj();
+  </script>
+</AtelierLayout>

@@ -1,5 +1,114 @@
 ---
-import {renderPage} from "../lib/editorial-renderer.mjs";
-const html = renderPage("/");
+import AtelierLayout from '../layouts/AtelierLayout.astro';
+import { domaines, taches } from '../data/atelier.mjs';
+const recherches = [
+  ['chatgpt français', 100], ['chatgpt en français', 84], ['chatgpt gratuit', 78],
+  ['chatgpt whatsapp', 37], ['chatgpt web', 35], ['chatgpt login', 24],
+];
+const schema = {
+  '@context': 'https://schema.org', '@type': 'WebSite', name: 'xamxam.ai', url: 'https://xamxam.ai/',
+  description: 'Atelier gratuit pour utiliser l’IA en français : méthodes, consignes prêtes à copier et outils gratuits, tâche par tâche.',
+  inLanguage: 'fr',
+};
 ---
-<Fragment set:html={html} />
+<AtelierLayout title="xamxam.ai · L’IA en français, tâche par tâche, gratuitement" description="Mémoire, CV, email, exposé, vidéo : choisissez votre tâche et obtenez la méthode, la consigne prête à copier et l’outil gratuit qui convient. Sans compte." current="/" schema={schema}>
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="label"><b>§ 0</b> &nbsp;Atelier IA gratuit · Afrique francophone</div>
+        <h1>L’IA en français, pour <u>ce que vous avez à faire</u>.</h1>
+        <p class="lede">Choisissez une tâche. Vous obtenez la méthode, la consigne prête à copier dans ChatGPT ou Gemini, et l’outil gratuit qui convient. Sans compte, sans abonnement.</p>
+        <div class="actions">
+          <a class="btn primary" href="/atelier/consigne/">Générer une consigne <span class="k">→</span></a>
+          <a class="btn" href="#fiches">Voir les fiches <span class="k">↓</span></a>
+        </div>
+        <div class="facts">
+          <div><b>12</b>tâches au programme</div>
+          <div><b>0 F</b>pour tout utiliser</div>
+          <div><b>FR</b>consignes en français</div>
+        </div>
+      </div>
+      <figure class="fig" aria-label="Exemple de consigne">
+        <div class="fig-bar"><span>Fig. 1 · Une consigne bien construite</span><span>.txt</span></div>
+        <div class="fig-body">
+          <div class="ln"><span>01</span><span><mark>Rôle</mark> Tu es un directeur de mémoire exigeant.</span></div>
+          <div class="ln"><span>02</span><span><mark>Tâche</mark> Aide-moi à construire le plan de mon mémoire sur le mobile money à Thiès.</span></div>
+          <div class="ln"><span>03</span><span><mark>Contexte</mark> Licence 3, économie, Sénégal.</span></div>
+          <div class="ln"><span>04</span><span><mark>Règles</mark> N’invente aucune référence. Pose-moi les questions qui manquent.</span></div>
+        </div>
+        <figcaption class="fig-cap"><b>Pourquoi ça marche :</b> l’IA répond mieux quand on lui donne un rôle, une tâche précise, votre contexte et des règles.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section class="s" id="fiches">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="s-num">§ 1</div>
+        <div><h2>Par quoi voulez-vous commencer ?</h2><p>Chaque fiche part d’une tâche réelle : la méthode en quelques étapes, les consignes à copier, les outils gratuits et les erreurs à éviter.</p></div>
+      </div>
+      <div class="cat">
+        {domaines.map((d) => (
+          <div class="cat-col">
+            <header><div class="label"><b>{d.num}</b> &nbsp;Domaine</div><h3>{d.label}</h3><p>{d.note}</p></header>
+            <ol>
+              {taches.filter((t) => t.domaine === d.id).map((t) => t.live
+                ? <li><a href={`/atelier/${t.slug}/`}><span>{t.titre}</span><span class="go">→</span></a></li>
+                : <li><span class="off"><span>{t.titre}</span><span class="go">bientôt</span></span></li>)}
+            </ol>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="s-num">§ 2</div>
+        <div><h2>Trois étapes, aucun compte à créer.</h2></div>
+      </div>
+      <div class="steps">
+        <div><b>01</b><h3>Choisissez votre tâche</h3><p>Un mémoire à avancer, un email à écrire, un exposé à préparer.</p></div>
+        <div><b>02</b><h3>Copiez la consigne</h3><p>Adaptée à votre niveau et à votre pays, en français.</p></div>
+        <div><b>03</b><h3>Collez-la dans l’IA</h3><p>ChatGPT, Gemini ou un autre outil gratuit. Puis vérifiez le résultat.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="s-num">§ 3</div>
+        <div><h2>Ce que les gens cherchent vraiment.</h2><p>Nous construisons les fiches à partir des recherches faites en Afrique francophone, pas à partir des modes.</p></div>
+      </div>
+      <div class="data">
+        <figure class="bars" style="margin:0">
+          <div class="label" style="margin-bottom:10px">Fig. 2 · Recherches liées à « chatgpt » au Sénégal, indice relatif sur 12 mois</div>
+          {recherches.map(([q, v]) => (
+            <div class="bar"><span>{q}</span><i class={v < 50 ? 'lo' : ''} style={`width:${v}%`}></i><span>{v}</span></div>
+          ))}
+          <div class="label" style="margin-top:10px">Source : Google Trends, relevé en décembre 2026</div>
+        </figure>
+        <div>
+          <div class="note"><span class="label"><b>Observation 1</b></span>On cherche le nom de l’outil, pas « intelligence artificielle ». Et on le veut en français, et gratuit.</div>
+          <div class="note"><span class="label"><b>Observation 2</b></span>« Comment bien utiliser ChatGPT » est la recherche qui monte le plus, au Sénégal comme en Côte d’Ivoire.</div>
+          <div class="note"><span class="label"><b>Observation 3</b></span>Les recherches culminent à la rentrée universitaire : les étudiants sont les premiers concernés.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="s-num">§ 4</div>
+        <div><h2>Une règle simple : l’IA aide, vous vérifiez.</h2></div>
+      </div>
+      <div class="data">
+        <div class="note warn"><span class="label"><b>À savoir</b></span>Une IA peut inventer des chiffres, des citations ou des références. Chaque fiche indique ce qu’il faut vérifier soi-même, et comment déclarer l’usage de l’IA dans un travail noté.</div>
+        <div><a class="btn" href="/atelier/rediger-memoire-avec-chatgpt/">Lire la fiche Mémoire <span class="k">→</span></a></div>
+      </div>
+    </div>
+  </section>
+</AtelierLayout>

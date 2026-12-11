@@ -1,0 +1,59 @@
+---
+import AtelierLayout from '../../layouts/AtelierLayout.astro';
+import { fiches } from '../../data/fiches.mjs';
+export function getStaticPaths() {
+  return Object.keys(fiches).map((slug) => ({ params: { slug } }));
+}
+const { slug } = Astro.params;
+const f = fiches[slug];
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'HowTo', name: f.titre, description: f.chapo, inLanguage: 'fr',
+      step: f.etapes.map(([n, t], i) => ({ '@type': 'HowToStep', position: i + 1, name: n, text: t })) },
+    { '@type': 'FAQPage', mainEntity: f.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+};
+---
+<AtelierLayout title={`${f.seoTitle} · xamxam.ai`} description={f.chapo} current="/atelier/" schema={schema}>
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Atelier</a> / <a href="/atelier/">Fiches</a> / {f.domaine}</div>
+    <header class="sheet-head">
+      <div class="label"><b>Fiche {f.num}</b> &nbsp;{f.domaine}</div>
+      <h1>{f.titre}</h1>
+      <p class="lede" style="margin:0">{f.chapo}</p>
+      <div class="meta"><span>Pour : {f.public}</span><span>Durée : {f.duree}</span><span>Coût : {f.cout}</span></div>
+    </header>
+    <div class="sheet">
+      <div>
+        <h2><small>§ 1</small> La méthode</h2>
+        <ol class="method">
+          {f.etapes.map(([n, t]) => <li><div><b>{n}</b>{t}</div></li>)}
+        </ol>
+
+        <h2><small>§ 2</small> Les consignes à copier</h2>
+        <p>Remplacez les passages entre crochets, puis collez la consigne dans ChatGPT, Gemini ou l’outil de votre choix.</p>
+        {f.consignes.map(([n, t], i) => (
+          <div class="prompt">
+            <div class="prompt-bar"><span>Consigne {String(i + 1).padStart(2, '0')} · {n}</span><button class="copy" type="button" data-copy={`c${i}`}>Copier</button></div>
+            <pre id={`c${i}`}>{t}</pre>
+          </div>
+        ))}
+
+        <h2><small>§ 3</small> Les outils conseillés</h2>
+        <table class="tools">
+          <thead><tr><th>Outil</th><th>Prix</th><th>À quoi il sert ici</th></tr></thead>
+          <tbody>{f.outils.map(([o, p, u]) => <tr><td>{o}</td><td><span class="tag">{p}</span></td><td>{u}</td></tr>)}</tbody>
+        </table>
+
+        <h2><small>§ 4</small> Questions fréquentes</h2>
+        {f.faq.map(([q, a]) => <div class="note" style="margin-bottom:16px"><span class="label"><b>Q.</b></span><strong style="color:var(--ink)">{q}</strong><br />{a}</div>)}
+      </div>
+      <aside class="margin">
+        <div class="box" style="border-color:var(--red)"><h3 style="color:var(--red)">À vérifier</h3>{f.verifier}</div>
+        <div class="box"><h3>{slug.includes('memoire') ? 'Déclarer l’usage de l’IA' : 'Vos données'}</h3>{f.declarer}</div>
+        <div class="box"><h3>Aller plus vite</h3>Le <a href="/atelier/consigne/">générateur de consignes</a> adapte la consigne à votre niveau et à votre pays.</div>
+      </aside>
+    </div>
+  </div>
+</AtelierLayout>

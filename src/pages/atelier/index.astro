@@ -1,0 +1,26 @@
+---
+import AtelierLayout from '../../layouts/AtelierLayout.astro';
+import { domaines, taches } from '../../data/atelier.mjs';
+---
+<AtelierLayout title="Toutes les fiches de l’Atelier IA · xamxam.ai" description="Les fiches de l’Atelier xamxam : méthodes, consignes en français et outils gratuits pour les études, le travail et la création." current="/atelier/">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Atelier</a> / Fiches</div>
+    <header class="sheet-head">
+      <div class="label"><b>Index</b> &nbsp;{taches.length} fiches au programme</div>
+      <h1>Toutes les fiches.</h1>
+      <p class="lede" style="margin:0">Une fiche par tâche. Les fiches marquées « bientôt » sont en préparation.</p>
+    </header>
+    <div class="cat" style="margin:30px 0 44px">
+      {domaines.map((d) => (
+        <div class="cat-col">
+          <header><div class="label"><b>{d.num}</b> &nbsp;Domaine</div><h3>{d.label}</h3><p>{d.note}</p></header>
+          <ol>
+            {taches.filter((t) => t.domaine === d.id).map((t) => t.live
+              ? <li><a href={`/atelier/${t.slug}/`}><span>{t.titre}</span><span class="go">→</span></a></li>
+              : <li><span class="off"><span>{t.titre}</span><span class="go">bientôt</span></span></li>)}
+          </ol>
+        </div>
+      ))}
+    </div>
+  </div>
+</AtelierLayout>

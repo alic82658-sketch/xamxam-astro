@@ -1,0 +1,82 @@
+---
+interface Props { title: string; description: string; current?: string; schema?: object }
+const { title, description, current = '', schema } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const nav = [
+  ['/', 'Atelier'],
+  ['/atelier/consigne/', 'Générateur'],
+  ['/atelier/', 'Fiches'],
+  ['/a-propos/', 'Méthode'],
+];
+---
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content="https://xamxam.ai/images/og-default.svg" />
+  <meta name="theme-color" content="#f6f5f1" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles/atelier.css" />
+  {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="/" aria-label="xamxam, accueil"><i aria-hidden="true"></i><span>xamxam<em>.ai</em></span></a>
+      <nav class="nav" aria-label="Navigation principale">
+        {nav.map(([href, label]) => <a href={href} aria-current={current === href ? 'page' : undefined}>{label}</a>)}
+      </nav>
+    </div>
+  </header>
+  <div class="status" aria-hidden="true">
+    <div class="wrap"><span><span class="dot"></span>Gratuit · sans compte</span><span>Afrique francophone</span><span>Consignes en français</span></div>
+  </div>
+  <main id="contenu"><slot /></main>
+  <footer class="foot">
+    <div class="wrap">
+      <div>
+        <a class="logo" href="/"><i aria-hidden="true"></i><span>xamxam<em>.ai</em></span></a>
+        <p>L’atelier gratuit pour utiliser l’IA en français, tâche par tâche. Conçu à Dakar pour l’Afrique francophone.</p>
+      </div>
+      <div>
+        <h4>Atelier</h4>
+        <a href="/atelier/consigne/">Générateur de consignes</a>
+        <a href="/atelier/">Toutes les fiches</a>
+        <a href="/a-propos/">Notre méthode</a>
+      </div>
+      <div>
+        <h4>Archives</h4>
+        <a href="/guides/">Guides</a>
+        <a href="/metiers/">Par métier</a>
+        <a href="/actualites/">Actualités</a>
+        <a href="/contact/">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script is:inline>
+    document.addEventListener('click', async (e) => {
+      const b = e.target.closest('[data-copy]');
+      if (!b) return;
+      const el = document.getElementById(b.dataset.copy);
+      const txt = el ? el.innerText : '';
+      try { await navigator.clipboard.writeText(txt); } catch (_) {
+        const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
+      }
+      const old = b.textContent; b.textContent = 'Copié ✓'; b.classList.add('ok');
+      setTimeout(() => { b.textContent = old; b.classList.remove('ok'); }, 1800);
+    });
+  </script>
+</body>
+</html>
